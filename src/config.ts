@@ -45,7 +45,7 @@ export const config = {
         {
             position: "1st Place Winner",
             company: "INCOGNITO — IEEE Student Branch, VU",
-            period: "2025",
+            period: "2026",
             location: "Pune, India",
             description: "Secured 1st Place with Team Shadow Hunters in the flagship technical treasure hunt organized by the IEEE Student Branch at Vishwakarma University.",
             responsibilities: [
@@ -58,9 +58,9 @@ export const config = {
         {
             position: "Google Arcade Champion & CSE Student",
             company: "Vishwakarma University (SGPA 9.4)",
-            period: "2025 - 2029",
+            period: "2026",
             location: "Pune, India",
-            description: "B.Tech in Computer Science & Engineering (Second Year). Achieved Google Arcade 2026 Champion Tier (95 Points) and completed Google Cloud Study Jams 2025.",
+            description: "B.Tech in Computer Science & Engineering (Second Year). Achieved Google Arcade 2026 Champion Tier (95 Points) and completed Google Cloud Study Jams.",
             responsibilities: [
                 "Maintained 9.4 SGPA in First Year with focus on algorithms, logic, and systems foundations",
                 "Earned 95 Google Cloud points achieving Champion Tier in the Arcade program",
