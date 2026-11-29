@@ -73,9 +73,9 @@ Tools:    Git, GitHub, Google Cloud, Arduino, VirtualBox`
         newHistory.push({
           type: 'output',
           text: `GirlScript Summer of Code (GSSoC) 2026:
-- 20+ Merged Pull Requests across 5+ repositories
+- 20+ Merged Pull Requests across 5+ production repositories
 - Repos: DoubtDesk, Pathfinder-AI, Rezumix, 100 Days 100 Web Projects
-- Next Goal: Google Summer of Code (GSoC) 2027`
+- Focus: Security audits, API schemas, responsive game physics`
         });
         break;
 
@@ -117,7 +117,7 @@ LinkedIn: https://www.linkedin.com/in/rayhaan-shaikh-a25b67378`
         newHistory.push({
           type: 'success',
           text: `🎉 EXCELLENT DECISION!
-Rayhaan is available for internships and impactful projects.
+Rayhaan is available for internships, engineering roles, and high-impact projects.
 Reach out at: ${profileData.email} or call ${profileData.phone}`
         });
         break;

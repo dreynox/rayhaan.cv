@@ -10,11 +10,9 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Terminal from './components/Terminal';
 import ResumeModal from './components/ResumeModal';
-import DomainGuideModal from './components/DomainGuideModal';
 
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [domainGuideOpen, setDomainGuideOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
 
   return (
@@ -28,7 +26,6 @@ export default function App() {
       {/* Top Floating Navbar */}
       <Navbar
         onOpenResume={() => setResumeOpen(true)}
-        onOpenDomainGuide={() => setDomainGuideOpen(true)}
         onToggleTerminal={() => setTerminalOpen((prev) => !prev)}
       />
 
@@ -36,7 +33,6 @@ export default function App() {
       <main className="relative z-10">
         <Hero
           onOpenResume={() => setResumeOpen(true)}
-          onOpenDomainGuide={() => setDomainGuideOpen(true)}
           onToggleTerminal={() => setTerminalOpen(true)}
         />
         
@@ -48,15 +44,11 @@ export default function App() {
 
         <Skills />
 
-        <Contact
-          onOpenDomainGuide={() => setDomainGuideOpen(true)}
-        />
+        <Contact />
       </main>
 
       {/* Footer */}
-      <Footer
-        onOpenDomainGuide={() => setDomainGuideOpen(true)}
-      />
+      <Footer />
 
       {/* Interactive Terminal Modal */}
       <Terminal
@@ -68,12 +60,6 @@ export default function App() {
       <ResumeModal
         isOpen={resumeOpen}
         onClose={() => setResumeOpen(false)}
-      />
-
-      {/* Domain Connection Guide Modal */}
-      <DomainGuideModal
-        isOpen={domainGuideOpen}
-        onClose={() => setDomainGuideOpen(false)}
       />
     </div>
   );

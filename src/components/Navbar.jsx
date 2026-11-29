@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Globe, FileText, Terminal as TerminalIcon, Menu, X, ExternalLink } from 'lucide-react';
+import { Globe, FileText, Terminal as TerminalIcon, Menu, X, Send } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
-export default function Navbar({ onOpenResume, onOpenDomainGuide, onToggleTerminal }) {
+export default function Navbar({ onOpenResume, onToggleTerminal }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -81,14 +81,14 @@ export default function Navbar({ onOpenResume, onOpenDomainGuide, onToggleTermin
               <span>Resume</span>
             </button>
 
-            {/* Domain Guide button */}
-            <button
-              onClick={onOpenDomainGuide}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400/50 flex items-center gap-1.5 transition-all shadow-sm group"
+            {/* Contact CTA */}
+            <a
+              href="#contact"
+              className="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400/50 flex items-center gap-1.5 transition-all shadow-sm"
             >
-              <Globe className="w-3.5 h-3.5 text-cyan-400 group-hover:rotate-45 transition-transform" />
-              <span>Link rayhaan.cv</span>
-            </button>
+              <Send className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Get In Touch</span>
+            </a>
 
             {/* GitHub Profile */}
             <a
@@ -135,15 +135,13 @@ export default function Navbar({ onOpenResume, onOpenDomainGuide, onToggleTermin
               ))}
             </div>
             <div className="pt-2 flex flex-col gap-2">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenDomainGuide();
-                }}
+              <a
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
                 className="w-full py-2 text-xs font-medium text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 rounded-lg flex items-center justify-center gap-2"
               >
-                <Globe className="w-4 h-4" /> How to view on rayhaan.cv
-              </button>
+                <Send className="w-4 h-4 text-cyan-400" /> Get In Touch
+              </a>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);

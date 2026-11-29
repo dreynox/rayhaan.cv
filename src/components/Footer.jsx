@@ -1,8 +1,8 @@
-import { ArrowUp, Globe } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { profileData } from '../data/profileData';
 
-export default function Footer({ onOpenDomainGuide }) {
+export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -22,20 +22,26 @@ export default function Footer({ onOpenDomainGuide }) {
                 rayhaan<span className="text-cyan-400">.cv</span>
               </div>
               <div className="text-[10px] text-slate-500">
-                © {new Date().getFullYear()} Rayhaan Shaikh. All rights reserved.
+                © {new Date().getFullYear()} Rayhaan Shaikh. Built with modern full-stack web technologies.
               </div>
             </div>
           </div>
 
           {/* Center Links */}
           <div className="flex items-center gap-4 text-xs font-mono">
-            <button
-              onClick={onOpenDomainGuide}
-              className="text-cyan-400 hover:underline flex items-center gap-1"
+            <a
+              href="#overview"
+              className="text-slate-400 hover:text-white transition-colors"
             >
-              <Globe className="w-3.5 h-3.5" />
-              <span>rayhaan.cv setup</span>
-            </button>
+              Overview
+            </a>
+            <span className="text-slate-800">•</span>
+            <a
+              href="#projects"
+              className="text-slate-400 hover:text-white transition-colors"
+            >
+              Projects
+            </a>
             <span className="text-slate-800">•</span>
             <a
               href="https://github.com/dreynox"

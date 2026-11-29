@@ -7,13 +7,14 @@ import {
   Check, 
   Copy, 
   MessageSquare,
-  Sparkles
+  Sparkles,
+  ArrowRight
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterIcon, DiscordIcon } from './Icons';
 import confetti from 'canvas-confetti';
 import { profileData } from '../data/profileData';
 
-export default function Contact({ onOpenDomainGuide }) {
+export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -41,7 +42,7 @@ export default function Contact({ onOpenDomainGuide }) {
       origin: { y: 0.7 }
     });
 
-    const mailtoUrl = `mailto:${profileData.email}?subject=Project / Internship Inquiry from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message + '\n\nSender Email: ' + formData.email)}`;
+    const mailtoUrl = `mailto:${profileData.email}?subject=Project / Opportunity Inquiry from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message + '\n\nSender Email: ' + formData.email)}`;
     window.location.href = mailtoUrl;
 
     setSubmitted(true);
@@ -56,13 +57,13 @@ export default function Contact({ onOpenDomainGuide }) {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-rose-500/30 text-xs font-medium text-rose-400">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Let's Build Something Great</span>
+            <span>Collaboration & Opportunities</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-white font-sans">
             Get In Touch
           </h2>
           <p className="text-slate-400 text-sm sm:text-base">
-            Open for internships, full-stack development, open-source projects, and engineering collaborations.
+            Open for full-stack engineering roles, open-source initiatives, and high-impact digital products.
           </p>
         </div>
 
@@ -170,19 +171,16 @@ export default function Contact({ onOpenDomainGuide }) {
               </div>
             </div>
 
-            {/* Custom Domain Banner */}
-            <button
-              onClick={onOpenDomainGuide}
-              className="w-full p-4 rounded-2xl bg-gradient-to-r from-cyan-500/10 via-indigo-500/10 to-rose-500/10 border border-cyan-500/30 hover:border-cyan-400/50 text-left transition-all group"
-            >
-              <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-1">
-                <span>Domain Setup Reminder</span>
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
+            {/* Professional Availability Banner */}
+            <div className="p-5 rounded-2xl bg-gradient-to-r from-cyan-500/10 via-indigo-500/10 to-rose-500/10 border border-cyan-500/30 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 font-semibold">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 radar-live" />
+                <span>Open for Technical Opportunities</span>
               </div>
-              <p className="text-xs text-slate-300">
-                Ready to point <strong className="text-white font-mono">rayhaan.cv</strong> to this site? Click here for step-by-step DNS records.
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Looking for an energetic full-stack engineer or open-source contributor with proven shipping velocity? I'd love to connect.
               </p>
-            </button>
+            </div>
 
           </div>
 
@@ -191,9 +189,9 @@ export default function Contact({ onOpenDomainGuide }) {
             <div className="p-8 rounded-3xl bg-slate-950/90 border border-slate-800/80 backdrop-blur-xl shadow-2xl space-y-6">
               
               <div>
-                <h3 className="text-xl font-bold text-white mb-1">Send a Message</h3>
+                <h3 className="text-xl font-bold text-white mb-1">Send a Direct Message</h3>
                 <p className="text-xs text-slate-400">
-                  Feel free to send a proposal, collaboration idea, or question directly.
+                  Feel free to send a project inquiry, collaboration proposal, or technical question.
                 </p>
               </div>
 

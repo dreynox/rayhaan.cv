@@ -62,20 +62,20 @@ export default function About() {
             <div className="p-6 rounded-2xl bg-slate-950/70 border border-slate-800/80 backdrop-blur-md relative overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-indigo-500 to-rose-500" />
               <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
-                <span>Career Objective</span>
+                <span>Engineering Focus</span>
               </h3>
               <p className="text-slate-300 text-sm leading-relaxed mb-4">
                 {profileData.careerObjective}
               </p>
               <div className="flex flex-wrap gap-2 text-xs font-mono">
                 <span className="px-2.5 py-1 rounded-md bg-slate-900 text-cyan-400 border border-slate-800">
-                  Target: GSoC 2027
-                </span>
-                <span className="px-2.5 py-1 rounded-md bg-slate-900 text-indigo-400 border border-slate-800">
                   Full-Stack Architecture
                 </span>
+                <span className="px-2.5 py-1 rounded-md bg-slate-900 text-indigo-400 border border-slate-800">
+                  AI Clinical Tools (SIH 2026)
+                </span>
                 <span className="px-2.5 py-1 rounded-md bg-slate-900 text-emerald-400 border border-slate-800">
-                  Cloud Infrastructure
+                  Open-Source Contributions
                 </span>
               </div>
             </div>
@@ -137,7 +137,7 @@ export default function About() {
                   <span className="text-xs font-mono text-slate-400">Local Time (IST):</span>
                 </div>
                 <span className="text-sm font-mono font-bold text-cyan-300">
-                  {istTime || '15:30:00 PM'}
+                  {istTime || '16:50:00 PM'}
                 </span>
               </div>
             </div>
@@ -203,7 +203,7 @@ export default function About() {
                   <span className="text-base">☁️</span>
                   <div>
                     <div className="font-semibold text-white">Cloud & IoT</div>
-                    <div className="text-[10px] text-slate-500">GCP, AWS & Sensors</div>
+                    <div className="text-[10px] text-slate-500">GCP, AWS & Microcontrollers</div>
                   </div>
                 </div>
               </div>

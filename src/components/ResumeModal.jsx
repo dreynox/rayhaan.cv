@@ -75,9 +75,9 @@ export default function ResumeModal({ isOpen, onClose }) {
                 </div>
               </div>
 
-              {/* Avatar Thumbnail */}
-              <div className="shrink-0 w-24 h-24 rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
-                <img src={profileData.avatar} alt={profileData.name} className="w-full h-full object-cover" />
+              {/* Real Headshot Portrait */}
+              <div className="shrink-0 w-24 h-28 rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
+                <img src={profileData.avatar} alt={profileData.name} className="w-full h-full object-cover object-top" />
               </div>
             </div>
           </div>
@@ -85,7 +85,7 @@ export default function ResumeModal({ isOpen, onClose }) {
           {/* Grid Layout matching resume structure */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
             
-            {/* Left 4 Cols: Achievements, Education, Skills, Certifications */}
+            {/* Left 5 Cols: Achievements, Education, Skills, Certifications */}
             <div className="md:col-span-5 space-y-6">
               
               {/* Key Achievements */}
@@ -109,7 +109,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <li className="flex items-start gap-2">
                     <span className="text-cyan-400">◆</span>
                     <div>
-                      <strong>Completed Google Cloud Study Jams 2025</strong>
+                      <strong>Google Cloud Study Jams 2025:</strong> Certified completion
                     </div>
                   </li>
                 </ul>
@@ -213,7 +213,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                     </div>
                     <ul className="list-disc list-inside text-slate-300 mt-1 space-y-1">
                       <li>Completed GSSoC 2026 with 20+ merged PRs across 5+ repositories.</li>
-                      <li>Next milestone: Google Summer of Code 2027.</li>
+                      <li>Authored high-impact patches across 5+ production repositories adhering to clean architecture, code reviews, and CI testing.</li>
                     </ul>
                   </div>
 
@@ -221,7 +221,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                     <h4 className="font-bold text-white">Cloud</h4>
                     <ul className="list-disc list-inside text-slate-300 mt-1 space-y-1">
                       <li>Completed Google Cloud Study Jams 2025.</li>
-                      <li>Attended cloud workshop and learned AWS basics.</li>
+                      <li>Attended cloud workshops and implemented AWS & GCP architecture basics.</li>
                       <li>Enrolled in Google Arcade 2026 through facilitator program and reached Champion tier with 95 points.</li>
                     </ul>
                   </div>
@@ -229,7 +229,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div>
                     <h4 className="font-bold text-white">App Development</h4>
                     <ul className="list-disc list-inside text-slate-300 mt-1 space-y-1">
-                      <li>Built small React projects and ran them on Android using Expo Go.</li>
+                      <li>Built mobile applications with React Native and Expo Go for Android environments.</li>
                     </ul>
                   </div>
                 </div>
@@ -245,17 +245,17 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div>
                     <h4 className="font-bold text-white">SkillSprint — Pune, India</h4>
                     <p className="text-slate-300 leading-relaxed mt-1">
-                      Full-stack learning platform for coding practice and competition. Combines a Python backend (auth, quizzes, contests, hackathons, messaging, and compiler-related routes) with a frontend dashboard experience for students/admins, profiles, leaderboards, and daily challenges. (31+ GitHub stars)
+                      Full-stack platform for coding practice and competition. Combines a Python FastAPI backend (auth, quizzes, contests, hackathons, messaging, and compiler-related routes) with a frontend dashboard experience for students/admins, profiles, leaderboards, and daily challenges. (31+ GitHub stars)
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="font-bold text-white">GSSoC 2026 Projects (India)</h4>
+                    <h4 className="font-bold text-white">GSSoC 2026 Contributions</h4>
                     <ol className="list-decimal list-inside text-slate-300 mt-1 space-y-1">
-                      <li><strong>DoubtDesk:</strong> Added doubt sorting and fixed key auth/authorization issues in insights and voting flows.</li>
-                      <li><strong>Pathfinder-AI:</strong> Shipped API, validation, and schema-stability fixes, plus industry salary-insights features.</li>
-                      <li><strong>Rezumix:</strong> Improved security with session validation on GET routes.</li>
-                      <li><strong>100 Days 100 Web Projects:</strong> Fixed game responsiveness/collision bugs and improved loop, movement, and difficulty tuning.</li>
+                      <li><strong>DoubtDesk:</strong> Added doubt sorting and resolved authorization issues in insights and voting flows.</li>
+                      <li><strong>Pathfinder-AI:</strong> Shipped API endpoints, schema-stability fixes, and industry salary-insights features.</li>
+                      <li><strong>Rezumix:</strong> Improved security with session validation across sensitive GET routes.</li>
+                      <li><strong>100 Days 100 Web Projects:</strong> Fixed collision bugs, optimized game loops, and tuned gameplay physics.</li>
                     </ol>
                   </div>
 

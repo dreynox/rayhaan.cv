@@ -16,7 +16,7 @@ import {
 import { GithubIcon, LinkedinIcon, TwitterIcon } from './Icons';
 import { profileData } from '../data/profileData';
 
-export default function Hero({ onOpenResume, onOpenDomainGuide, onToggleTerminal }) {
+export default function Hero({ onOpenResume, onToggleTerminal }) {
   const [taglineIndex, setTaglineIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -195,10 +195,7 @@ export default function Hero({ onOpenResume, onOpenDomainGuide, onToggleTerminal
                       <img
                         src={profileData.avatar}
                         alt={profileData.name}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          e.target.src = 'https://avatars.githubusercontent.com/u/235641323?v=4';
-                        }}
+                        className="w-full h-full object-cover object-top"
                       />
                     </div>
                     <div className="absolute -bottom-1.5 -right-1.5 z-20 bg-slate-950 rounded-full p-1 border border-slate-800">
@@ -216,7 +213,7 @@ export default function Hero({ onOpenResume, onOpenDomainGuide, onToggleTerminal
                       <GraduationCap className="w-3.5 h-3.5 text-indigo-400" />
                       <span>Vishwakarma University, Pune</span>
                     </p>
-                    <p className="text-[11px] text-slate-500">Goal: Google Summer of Code 2027</p>
+                    <p className="text-[11px] text-emerald-400 font-mono">Specialization: Full-Stack & AI Systems</p>
                   </div>
                 </div>
 
@@ -259,15 +256,17 @@ export default function Hero({ onOpenResume, onOpenDomainGuide, onToggleTerminal
                   </div>
                 </div>
 
-                {/* Footer Domain Banner */}
+                {/* Footer Status Pill */}
                 <div className="pt-2">
-                  <button
-                    onClick={onOpenDomainGuide}
-                    className="w-full py-2 px-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-mono flex items-center justify-between transition-colors group/btn"
-                  >
-                    <span>View this on your rayhaan.cv domain</span>
-                    <span className="text-cyan-400 group-hover/btn:translate-x-1 transition-transform">→</span>
-                  </button>
+                  <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs">
+                    <span className="flex items-center gap-2 text-slate-300">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 radar-live" />
+                      <span>Production Open-Source Contributor</span>
+                    </span>
+                    <a href="#projects" className="text-cyan-400 font-mono hover:underline flex items-center gap-1">
+                      <span>Projects</span> →
+                    </a>
+                  </div>
                 </div>
 
               </div>

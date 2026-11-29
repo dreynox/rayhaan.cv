@@ -3,19 +3,20 @@ export const profileData = {
   handle: "dreynox",
   title: "B.Tech Computer Science Student | Full-Stack Web Development | Open Source Contributor",
   taglines: [
-    "Full-Stack Web Developer",
-    "GSSoC 2026 Contributor (20+ Merged PRs)",
-    "Google Arcade 2026 Champion (95 Pts)",
-    "Google Summer of Code 2027 Aspirant",
+    "Full-Stack Web & Systems Developer",
+    "Open Source Contributor (20+ Merged PRs)",
+    "AI & Healthcare Solutions Builder",
+    "Google Arcade Champion (95 Pts)",
     "B.Tech CSE @ Vishwakarma University"
   ],
   phone: "+91 9923359395",
   email: "rayhaan.atwork@gmail.com",
   location: "Pune, Maharashtra, India",
   timezone: "Asia/Kolkata",
-  status: "Open to Full-Stack & Open Source Opportunities",
-  avatar: "/avatar.jpg",
-  careerObjective: "B.Tech Computer Science & Engineering student working in full-stack web development, open source and cloud. Looking for opportunities to build and contribute to real projects, with the goal of getting selected for Google Summer of Code 2027.",
+  status: "Available for Full-Stack & Engineering Roles",
+  avatar: "/rayhaan.jpg",
+  githubAvatar: "/avatar.jpg",
+  careerObjective: "Computer Science & Engineering student specializing in full-stack web development, scalable cloud architectures, and open-source systems. Proven track record of architecting full-stack platforms, developing AI clinical tools (SIH 2026), and shipping 20+ merged PRs across production repositories.",
   
   socials: [
     {
@@ -64,7 +65,7 @@ export const profileData = {
       id: "arcade",
       badge: "Google Cloud",
       title: "Google Arcade 2026 Champion",
-      description: "Reached Champion Tier with 95 points through the facilitator program.",
+      description: "Reached Champion Tier with 95 points through the Google Cloud facilitator program.",
       highlight: "Champion Tier (95 Pts)",
       icon: "Trophy",
       color: "from-blue-500/20 to-cyan-500/20 border-blue-500/30 text-blue-400"
@@ -79,12 +80,12 @@ export const profileData = {
       color: "from-emerald-500/20 to-teal-500/20 border-emerald-500/30 text-emerald-400"
     },
     {
-      id: "gsoc",
-      badge: "Target Milestone",
-      title: "GSoC 2027 Aspirant",
-      description: "Actively building open-source track record and software architecture skills.",
-      highlight: "Target 2027",
-      icon: "Target",
+      id: "sih",
+      badge: "National Hackathons",
+      title: "SIH 2026 Developer",
+      description: "Engineered MediKiosk for Ministry of Ayush and ScholarSetu for Ministry of Tribal Affairs.",
+      highlight: "Ministry of Ayush & MoTA",
+      icon: "Award",
       color: "from-purple-500/20 to-pink-500/20 border-purple-500/30 text-purple-400"
     }
   ],
@@ -162,7 +163,7 @@ export const profileData = {
     { name: "English", proficiency: "Advanced", level: 85 }
   ],
 
-  interests: ["Software Development", "IoT", "Open Source", "Cloud", "Football", "Chess"],
+  interests: ["Full-Stack Systems", "Distributed Cloud", "Open Source", "IoT & Embedded", "Football", "Chess"],
 
   projects: [
     {
@@ -172,16 +173,16 @@ export const profileData = {
       category: "Full Stack",
       featured: true,
       location: "Pune, India",
-      description: "A full-stack learning platform for coding practice and competition. Combines a Python backend (auth, quizzes, contests, hackathons, messaging, and compiler-related routes) with a frontend dashboard experience for students/admins, profiles, leaderboards, and daily challenges.",
+      description: "A production full-stack platform for coding practice and competition. Combines a Python FastAPI backend (auth, quizzes, contests, hackathons, messaging, and compiler-related routes) with a modern frontend dashboard for students/admins, profiles, leaderboards, and daily challenges.",
       techStack: ["Python", "FastAPI", "React", "Docker", "PostgreSQL", "SQLAlchemy", "JWT"],
       stars: 31,
       demoUrl: "https://dreynox.github.io/SkillSprint/",
       githubUrl: "https://github.com/dreynox/SkillSprint",
       highlights: [
-        "Python backend with authentication, quizzes, contests, and messaging",
-        "Sandboxed compiler execution and contest evaluations",
-        "Frontend dashboard with real-time leaderboards and daily challenges",
-        "Over 31 stars and open-source contributor community"
+        "Python backend with robust authentication, contest engines, and messaging",
+        "Sandboxed compiler execution environment with real-time feedback",
+        "Frontend dashboard with live leaderboards and scheduled competitions",
+        "31+ GitHub stars with an active open-source contributor community"
       ]
     },
     {
@@ -197,8 +198,8 @@ export const profileData = {
       demoUrl: null,
       githubUrl: "https://github.com/dreynox/MediKiosk",
       highlights: [
-        "Natural conversational history-taking (voice + touch interaction)",
-        "Structured clinical data extraction and automated red-flag detection",
+        "Conversational history-taking via natural voice and touch interaction",
+        "Structured clinical data extraction with automated red-flag triage",
         "Compliant with ABDM (Ayushman Bharat Digital Mission) and FHIR standards",
         "Generates physician-ready case summaries before consultation"
       ]
@@ -210,15 +211,15 @@ export const profileData = {
       category: "Healthcare & AI",
       featured: true,
       location: "Pune, Maharashtra",
-      description: "A Maharashtra-first, Pune-focused AI nutrition and lifestyle mobile app for vegetarian households managing pre-diabetes or type 2 diabetes with local food catalogs.",
+      description: "A Maharashtra-first, Pune-focused AI nutrition and lifestyle mobile app for vegetarian households managing pre-diabetes or type 2 diabetes with localized dietary catalogs.",
       techStack: ["TypeScript", "React", "SVG Analytics", "ICMR-NIN Diet Guidelines", "Tailwind CSS"],
       stars: 1,
       demoUrl: null,
       githubUrl: "https://github.com/dreynox/GlucoMitra",
       highlights: [
         "22 curated Maharashtrian dishes (Poha, Jowar Bhakri, Pithla, Matki Usal, Varan-Bhaat)",
-        "Portion guidance measured in familiar katoris, bhakris, and bowls",
-        "Interactive SVG glucose rhythm chart tracking fasting and post-meal target bands"
+        "Household portion guidance measured in familiar katoris, bhakris, and bowls",
+        "Interactive SVG glucose rhythm charts tracking fasting and post-meal targets"
       ]
     },
     {
@@ -234,7 +235,7 @@ export const profileData = {
       demoUrl: "https://dreynox.github.io/UAQI-Project/",
       githubUrl: "https://github.com/dreynox/UAQI-Project",
       highlights: [
-        "Interactive geospatial hotspot mapping with Leaflet.js",
+        "Interactive geospatial hotspot mapping powered by Leaflet.js",
         "Multi-agent source attribution and 24/48/72-hour hyperlocal forecasting",
         "Prioritized enforcement workflows for smart city administrators"
       ]
@@ -254,7 +255,7 @@ export const profileData = {
       highlights: [
         "Modular FastAPI backend service with secure role-based access",
         "Supabase cloud database with high-reliability data models",
-        "Pydantic validation schemas ensuring data integrity"
+        "Pydantic validation schemas ensuring rigorous data integrity"
       ]
     }
   ],
@@ -262,25 +263,25 @@ export const profileData = {
   gssocContributions: [
     {
       repo: "DoubtDesk",
-      description: "Added doubt sorting and fixed key auth/authorization issues in insights and voting flows.",
+      description: "Implemented doubt sorting and resolved authorization flaws across voting and insights flows.",
       tech: "TypeScript / React",
       badge: "Auth & UX"
     },
     {
       repo: "Pathfinder-AI",
-      description: "Shipped API, validation, and schema-stability fixes, plus industry salary-insights features.",
+      description: "Shipped API endpoints, schema-stability fixes, and industry salary-insights features.",
       tech: "JavaScript / API",
       badge: "Backend & Data"
     },
     {
       repo: "Rezumix",
-      description: "Improved security posture with strict session validation on sensitive GET routes.",
+      description: "Enhanced application security posture with strict session validation across GET routes.",
       tech: "Security & Sessions",
       badge: "Security"
     },
     {
       repo: "100 Days 100 Web Projects",
-      description: "Fixed game responsiveness and collision bugs, improved game loops, movement, and difficulty tuning.",
+      description: "Resolved collision issues, optimized game loops, and improved physics responsiveness.",
       tech: "JavaScript / Game Dev",
       badge: "Performance"
     }
@@ -290,6 +291,7 @@ export const profileData = {
     frontend: [
       { name: "React", level: 90, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
       { name: "JavaScript", level: 92, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+      { name: "TypeScript", level: 85, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
       { name: "HTML5", level: 95, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
       { name: "CSS3", level: 92, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
       { name: "Tailwind CSS", level: 90, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" },
@@ -297,8 +299,8 @@ export const profileData = {
     ],
     backend: [
       { name: "Python", level: 90, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-      { name: "Node.js", level: 85, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
       { name: "FastAPI", level: 88, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" },
+      { name: "Node.js", level: 85, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
       { name: "PostgreSQL", level: 84, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
       { name: "C & C++", level: 80, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" },
       { name: "Docker", level: 78, icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" }
