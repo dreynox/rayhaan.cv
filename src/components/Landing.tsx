@@ -1,11 +1,36 @@
-import { PropsWithChildren } from "react";
+import { PropsWithChildren, useEffect, useState } from "react";
 import "./styles/Landing.css";
 import { config } from "../config";
 
+const ROLES = [
+  { prefix: "Full-Stack", title: "DEVELOPER" },
+  { prefix: "Cloud & DevOps", title: "CLOUD DEV" },
+  { prefix: "Embedded & Hardware", title: "IOT BUILDER" },
+  { prefix: "High-Performance", title: "SYSTEMS DEV" },
+  { prefix: "Open Source", title: "CONTRIBUTOR" },
+];
+
 const Landing = ({ children }: PropsWithChildren) => {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [animating, setAnimating] = useState(false);
+
   const nameParts = config.developer.fullName.split(" ");
   const firstName = nameParts[0] || config.developer.name;
   const lastName = nameParts.slice(1).join(" ") || "";
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAnimating(true);
+      setTimeout(() => {
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+        setAnimating(false);
+      }, 350);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const currentRole = ROLES[roleIndex];
 
   return (
     <>
@@ -19,10 +44,13 @@ const Landing = ({ children }: PropsWithChildren) => {
             </h1>
           </div>
           <div className="landing-info">
-            <h3>Full-Stack</h3>
+            <h3 className={`landing-prefix ${animating ? "role-fade-out" : "role-fade-in"}`}>
+              {currentRole.prefix}
+            </h3>
             <div className="landing-role-viewport">
-              <h2 className="landing-role-item landing-role-1">DEVELOPER</h2>
-              <h2 className="landing-role-item landing-role-2">BUILDER</h2>
+              <h2 className={`landing-role-title ${animating ? "role-slide-out" : "role-slide-in"}`}>
+                {currentRole.title}
+              </h2>
             </div>
           </div>
         </div>

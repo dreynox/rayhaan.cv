@@ -18,7 +18,7 @@ export function initialFX() {
     delay: 1,
   });
 
-  const selectors = [".landing-info h3", ".landing-intro h2", ".landing-name-first", ".landing-name-last"];
+  const selectors = [".landing-intro h2", ".landing-name-first", ".landing-name-last"];
   const elements = selectors.flatMap((selector) => Array.from(document.querySelectorAll(selector)));
   const landingText = new TextSplitter(elements, {
     type: "chars,lines",
@@ -39,20 +39,18 @@ export function initialFX() {
     }
   );
 
-  const role1 = new TextSplitter(".landing-role-1", { type: "chars" });
-  const role2 = new TextSplitter(".landing-role-2", { type: "chars" });
-
-  gsap.set(role1.chars, { opacity: 0, y: 50 });
-  gsap.set(role2.chars, { opacity: 0, y: 50 });
-
-  gsap.to(role1.chars, {
-    opacity: 1,
-    y: 0,
-    duration: 1,
-    ease: "power3.out",
-    stagger: 0.03,
-    delay: 0.5,
-  });
+  gsap.fromTo(
+    ".landing-info",
+    { opacity: 0, y: 40, filter: "blur(4px)" },
+    {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      duration: 1.2,
+      ease: "power3.out",
+      delay: 0.4,
+    }
+  );
 
   gsap.fromTo(
     [".header", ".icons-section", ".nav-fade"],
@@ -64,51 +62,4 @@ export function initialFX() {
       delay: 0.1,
     }
   );
-
-  LoopRoles(role1, role2);
-}
-
-function LoopRoles(role1: TextSplitter, role2: TextSplitter) {
-  const tl = gsap.timeline({ repeat: -1 });
-
-  tl.to(role1.chars, {
-    opacity: 0,
-    y: -40,
-    duration: 0.6,
-    ease: "power3.in",
-    stagger: 0.02,
-    delay: 3.5,
-  })
-    .fromTo(
-      role2.chars,
-      { opacity: 0, y: 40 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.02,
-      },
-      "-=0.1"
-    )
-    .to(role2.chars, {
-      opacity: 0,
-      y: -40,
-      duration: 0.6,
-      ease: "power3.in",
-      stagger: 0.02,
-      delay: 3.5,
-    })
-    .fromTo(
-      role1.chars,
-      { opacity: 0, y: 40 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.02,
-      },
-      "-=0.1"
-    );
 }
