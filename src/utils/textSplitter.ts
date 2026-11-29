@@ -41,7 +41,7 @@ export class TextSplitter {
       }
 
       if (type.includes("lines")) {
-        this.splitLines(element, linesClass);
+        this.splitLines(element, linesClass, type);
       }
     });
   }
@@ -53,12 +53,12 @@ export class TextSplitter {
     element.innerHTML = chars
       .map((char) => {
         if (char === " ") {
-          return '<span class="split-char"> </span>';
+          return '<span class="split-char" style="display:inline-block; width:0.32em;">&nbsp;</span>';
         }
         if (char === "\n") {
           return "<br>";
         }
-        return `<span class="split-char">${char}</span>`;
+        return `<span class="split-char" style="display:inline-block;">${char}</span>`;
       })
       .join("");
 
@@ -67,15 +67,10 @@ export class TextSplitter {
 
   private splitWords(element: Element) {
     const text = element.textContent || "";
-    const words = text.split(/(\s+)/);
+    const words = text.trim().split(/\s+/);
 
     element.innerHTML = words
-      .map((word) => {
-        if (word.trim().length === 0) {
-          return word; // Preserve whitespace
-        }
-        return `<span class="split-word">${word}</span>`;
-      })
+      .map((word) => `<span class="split-word" style="display:inline-block; margin-right:0.32em; white-space:nowrap;">${word}</span>`)
       .join("");
 
     this.words.push(...Array.from(element.querySelectorAll(".split-word")));
@@ -87,16 +82,16 @@ export class TextSplitter {
       const text = word.textContent || "";
       const chars = text.split("");
       word.innerHTML = chars
-        .map((char) => `<span class="split-char">${char}</span>`)
+        .map((char) => `<span class="split-char" style="display:inline-block;">${char}</span>`)
         .join("");
       this.chars.push(...Array.from(word.querySelectorAll(".split-char")));
     });
   }
 
-  private splitLines(element: Element, linesClass: string) {
-    // Use requestAnimationFrame to ensure layout is complete
+  private splitLines(element: Element, linesClass: string, type: string) {
     requestAnimationFrame(() => {
-      const items = element.querySelectorAll(".split-word, .split-char");
+      const selector = type.includes("words") ? ".split-word" : ".split-char";
+      const items = Array.from(element.querySelectorAll(selector));
       if (items.length === 0) return;
 
       let currentLine: Element[] = [];
@@ -109,8 +104,7 @@ export class TextSplitter {
           currentTop = rect.top;
         }
 
-        if (Math.abs(rect.top - currentTop) > 5) {
-          // New line
+        if (Math.abs(rect.top - currentTop) > 6) {
           if (currentLine.length > 0) {
             lines.push([...currentLine]);
           }
@@ -131,6 +125,7 @@ export class TextSplitter {
         const lineWrapper = document.createElement("span");
         lineWrapper.className = linesClass;
         lineWrapper.style.display = "block";
+        lineWrapper.style.overflow = "hidden";
         const firstItem = line[0];
         firstItem.parentNode?.insertBefore(lineWrapper, firstItem);
         line.forEach((item) => {
@@ -157,4 +152,3 @@ export class TextSplitter {
     this.originalHTML.clear();
   }
 }
-
