@@ -47,20 +47,43 @@ export class TextSplitter {
   }
 
   private splitChars(element: Element) {
-    const text = element.textContent || "";
-    const chars = text.split("");
-    
-    element.innerHTML = chars
-      .map((char) => {
+    // Collect all text nodes without destroying child tags/structure
+    const textNodes: Text[] = [];
+    const walk = (node: Node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        if (node.textContent && node.textContent.length > 0) {
+          textNodes.push(node as Text);
+        }
+      } else {
+        node.childNodes.forEach((child) => walk(child));
+      }
+    };
+    walk(element);
+
+    textNodes.forEach((node) => {
+      const text = node.textContent || "";
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
         if (char === " ") {
-          return '<span class="split-char" style="display:inline-block; width:0.32em;">&nbsp;</span>';
+          const span = document.createElement("span");
+          span.className = "split-char";
+          span.style.display = "inline-block";
+          span.style.width = "0.32em";
+          span.innerHTML = "&nbsp;";
+          frag.appendChild(span);
+        } else if (char === "\n" || char === "\r") {
+          // ignore newline in formatted HTML
+        } else {
+          const span = document.createElement("span");
+          span.className = "split-char";
+          span.style.display = "inline-block";
+          span.textContent = char;
+          frag.appendChild(span);
         }
-        if (char === "\n") {
-          return "<br>";
-        }
-        return `<span class="split-char" style="display:inline-block;">${char}</span>`;
-      })
-      .join("");
+      }
+      node.parentNode?.replaceChild(frag, node);
+    });
 
     this.chars.push(...Array.from(element.querySelectorAll(".split-char")));
   }
