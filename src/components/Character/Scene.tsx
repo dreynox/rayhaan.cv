@@ -53,27 +53,49 @@ const Scene = () => {
       let progress = setProgress((value) => setLoading(value));
       const { loadCharacter } = setCharacter(renderer, scene, camera);
 
-      loadCharacter().then((gltf) => {
-        if (gltf) {
-          const animations = setAnimations(gltf);
-          hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
-          mixer = animations.mixer;
-          let character = gltf.scene;
-          setChar(character);
-          scene.add(character);
-          headBone = character.getObjectByName("Head") || character.getObjectByName("spine006") || null;
-          screenLight = character.getObjectByName("screenlight") || null;
-          progress.loaded().then(() => {
+      let isFinished = false;
+      const finishLoading = () => {
+        if (isFinished) return;
+        isFinished = true;
+        progress.loaded().then(() => {
+          setTimeout(() => {
+            light.turnOnLights();
+          }, 400);
+        });
+      };
+
+      // Safety timeout so user is never stuck at 92%
+      const fallbackTimer = setTimeout(() => {
+        finishLoading();
+      }, 3500);
+
+      loadCharacter()
+        .then((gltf) => {
+          if (gltf) {
+            clearTimeout(fallbackTimer);
+            const animations = setAnimations(gltf);
+            hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
+            mixer = animations.mixer;
+            let character = gltf.scene;
+            setChar(character);
+            scene.add(character);
+            headBone = character.getObjectByName("Head") || character.getObjectByName("spine006") || null;
+            screenLight = character.getObjectByName("screenlight") || null;
+            finishLoading();
             setTimeout(() => {
-              light.turnOnLights();
               animations.startIntro();
-            }, 2500);
-          });
-          window.addEventListener("resize", () =>
-            handleResize(renderer, camera, canvasDiv, character)
-          );
-        }
-      });
+            }, 800);
+            window.addEventListener("resize", () =>
+              handleResize(renderer, camera, canvasDiv, character)
+            );
+          } else {
+            finishLoading();
+          }
+        })
+        .catch((err) => {
+          console.error("Error loading character, continuing:", err);
+          finishLoading();
+        });
 
       let mouse = { x: 0, y: 0 },
         interpolation = { x: 0.1, y: 0.2 };
